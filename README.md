@@ -2,7 +2,7 @@
 
 **A developer-focused, read-only security scanner written in Go.**
 
-Preflight scans a local project directory for common hard-coded credential patterns and risky configuration settings without printing matched secret values. It is an early-stage, defense-in-depth tool—not a replacement for a mature secret scanner, dependency audit, or full security review.
+Preflight scans a local project directory for common hard-coded credential patterns and risky configuration settings without printing matched secret values. It is a pre-1.0 (v0.1.x), defense-in-depth tool—not a replacement for a mature secret scanner, dependency audit, or full security review.
 
 [![Go CI](https://github.com/lonely-worm/preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/lonely-worm/preflight/actions/workflows/ci.yml)
 [![Code Scanning](https://github.com/lonely-worm/preflight/actions/workflows/code-scanning.yml/badge.svg)](https://github.com/lonely-worm/preflight/actions/workflows/code-scanning.yml)
@@ -25,7 +25,7 @@ Preflight scans a local project directory for common hard-coded credential patte
 
 ## Quick start
 
-Requires Go 1.22 or newer to build from source. Prebuilt binaries will be linked from GitHub Releases once the first version tag is published.
+Requires Go 1.22 or newer to build from source. Prebuilt binaries are available from [GitHub Releases](https://github.com/lonely-worm/preflight/releases/latest) (current: v0.1.0).
 
 Clone and enter the repository:
 
@@ -193,7 +193,6 @@ Please do not include live credentials in public issues. See [SECURITY.md](SECUR
 - Matched secret values are not included in text, JSON, or SARIF findings.
 - False positives and missed detections are possible. Encoded, split, dynamically generated, or unsupported credentials may not be detected.
 - Preflight scans the working tree, not Git history. A secret removed from the current files may still exist in previous commits; use a dedicated history scanner and rotate any exposed credential.
-- No license file has been chosen yet. Do not assume permission to redistribute, modify, or incorporate this repository until its owner adds a license.
 - Unreadable, binary, and oversized files are reported explicitly and make the scan incomplete; an empty findings list does not override that status.
 - Only scan directories you own or are authorized to inspect.
 - If a real credential was committed, revoke or rotate it. Removing the current line alone does not remove it from Git history.
@@ -207,4 +206,4 @@ Please do not include live credentials in public issues. See [SECURITY.md](SECUR
 
 ## License
 
-No license file is present yet. Until a license is selected and added, do not assume the repository is licensed for reuse.
+Preflight is released under the [MIT License](LICENSE).
